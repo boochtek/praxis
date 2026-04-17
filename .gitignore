@@ -1,0 +1,27 @@
+# Elixir
+/_build/
+/deps/
+*.ez
+*.beam
+
+# Generated on crash
+erl_crash.dump
+
+# Mix
+/cover/
+/doc/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Environment
+.env
+.env.local
