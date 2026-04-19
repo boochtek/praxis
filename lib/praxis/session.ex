@@ -14,7 +14,10 @@ defmodule Praxis.Session do
           messages: [message()]
         }
 
-  @type message :: %{role: String.t(), content: String.t()}
+  @type message :: %{
+          required(:role) => String.t(),
+          required(:content) => String.t()
+        }
 
   @spec new(atom(), String.t()) :: t()
   def new(provider, model) do

@@ -12,7 +12,7 @@ defmodule Praxis.SessionTest do
       assert session.messages == []
     end
 
-    test "creates a session with a different provider" do
+    test "works with any provider atom" do
       session = Session.new(:openai, "gpt-4.1-mini")
 
       assert session.provider == :openai
