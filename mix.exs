@@ -21,7 +21,8 @@ defmodule Praxis.MixProject do
 
   defp deps do
     [
-      {:credo, "~> 1.7", only: [:dev, :test], runtime: false}
+      {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
+      {:ex_llm, "~> 0.8"}
     ]
   end
 end
