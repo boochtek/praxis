@@ -25,7 +25,10 @@ clean: ## Remove build artifacts
 
 ci: lint test ## Run lint + test (for CI)
 
+integration: ## Run integration tests (requires API keys)
+	mix test --include integration
+
 version: ## Show current version
 	@mix run -e 'IO.puts(Mix.Project.config()[:version])'
 
-.PHONY: help setup test specs lint build clean ci version
+.PHONY: help setup test specs lint build clean ci integration version
