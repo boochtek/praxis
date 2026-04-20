@@ -1,0 +1,11 @@
+default_model: claude-sonnet-4-20250514
+models:
+  claude-sonnet-4-20250514:
+    context_window: 200000
+    pricing:
+      input: 3.00
+      output: 15.00
+    capabilities:
+      - streaming
+      - function_calling
+      - vision

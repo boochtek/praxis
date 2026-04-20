@@ -3,7 +3,11 @@ defmodule Praxis.Integration.SessionTest do
 
   alias Praxis.Session
 
-  defp warn_and_skip(var_name, description) do
+  # Check provider availability at compile time.
+  # Recompile test files after changing .env: mix test --force
+  @anthropic_available not is_nil(System.get_env("ANTHROPIC_API_KEY"))
+
+  unless @anthropic_available do
     IO.puts([
       IO.ANSI.yellow_background(),
       IO.ANSI.black(),
@@ -11,44 +15,26 @@ defmodule Praxis.Integration.SessionTest do
       IO.ANSI.reset(),
       " ",
       IO.ANSI.yellow(),
-      "#{var_name} not set — skipping #{description} tests. ",
+      "ANTHROPIC_API_KEY not set — Anthropic integration tests will be skipped. ",
       "See .env.example for setup instructions.",
       IO.ANSI.reset()
     ])
-
-    :skip
-  end
-
-  defp skip_without_env(var_name, description) do
-    case System.get_env(var_name) do
-      nil -> warn_and_skip(var_name, description)
-      _key -> :ok
-    end
   end
 
   describe "Anthropic" do
     @tag :integration
-    setup do
-      case skip_without_env("ANTHROPIC_API_KEY", "Anthropic") do
-        :skip -> %{skip: true}
-        :ok -> %{skip: false}
-      end
-    end
+    @tag skip: !@anthropic_available
 
-    test "sends a prompt and receives a response", %{skip: skip} do
-      if skip do
-        :ok
-      else
-        session = Session.new(:anthropic, "claude-sonnet-4-20250514")
+    test "sends a prompt and receives a response" do
+      session = Session.new(:anthropic, "claude-sonnet-4-20250514")
 
-        assert {:ok, response, updated_session} =
-                 Session.chat(session, "Respond with only the word 'hello'")
+      assert {:ok, response, updated_session} =
+               Session.chat(session, "Respond with only the word 'hello'")
 
-        assert response =~ ~r/hello/i
-        assert length(updated_session.messages) == 2
-        assert Enum.at(updated_session.messages, 0).role == "user"
-        assert Enum.at(updated_session.messages, 1).role == "assistant"
-      end
+      assert response =~ ~r/hello/i
+      assert length(updated_session.messages) == 2
+      assert Enum.at(updated_session.messages, 0).role == "user"
+      assert Enum.at(updated_session.messages, 1).role == "assistant"
     end
   end
 end
