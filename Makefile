@@ -25,8 +25,8 @@ clean: ## Remove build artifacts
 
 ci: lint test ## Run lint + test (for CI)
 
-integration: ## Run integration tests (requires API keys)
-	mix test --include integration
+integration: ## Run integration tests (requires API keys in .env)
+	mise exec -- mix test --include integration
 
 version: ## Show current version
 	@mix run -e 'IO.puts(Mix.Project.config()[:version])'

@@ -32,14 +32,32 @@ defmodule Praxis.Session do
   def chat(%__MODULE__{} = session, %{role: _role, content: _content} = message) do
     messages = session.messages ++ [message]
 
-    case ExLLM.chat(session.provider, messages, model: session.model) do
-      {:ok, response} ->
-        assistant_message = %{role: "assistant", content: response.content}
+    case call_llm(session.provider, messages, model: session.model) do
+      {:ok, content} ->
+        assistant_message = %{role: "assistant", content: content}
         updated_session = %{session | messages: messages ++ [assistant_message]}
-        {:ok, response.content, updated_session}
+        {:ok, content, updated_session}
 
       {:error, reason} ->
         {:error, reason}
     end
   end
+
+  # Workaround for ExLLM v0.8.1 bug: Ollama provider expects
+  # {:ok, %{status: 200, body: _}} from HTTPClient.post_json,
+  # but it returns {:ok, body} directly. The raw Ollama response
+  # leaks through as a CaseClauseError.
+  defp call_llm(provider, messages, opts) do
+    ExLLM.chat(provider, messages, opts)
+    |> extract_content()
+  rescue
+    e in CaseClauseError ->
+      case e.term do
+        {:ok, %{"message" => %{"content" => content}}} -> {:ok, content}
+        _ -> reraise e, __STACKTRACE__
+      end
+  end
+
+  defp extract_content({:ok, response}), do: {:ok, response.content}
+  defp extract_content({:error, _} = error), do: error
 end
