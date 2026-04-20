@@ -1,1 +1,1 @@
-ExUnit.start(exclude: [:integration, :skip])
+ExUnit.start(exclude: [:integration, :cloud, :skip])

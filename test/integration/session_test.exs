@@ -61,6 +61,7 @@ defmodule Praxis.Integration.SessionTest do
 
   describe "Anthropic" do
     @tag :integration
+    @tag :cloud
     @tag skip: !@anthropic_available
 
     test "sends a prompt and receives a response" do
@@ -70,6 +71,7 @@ defmodule Praxis.Integration.SessionTest do
 
   describe "OpenAI" do
     @tag :integration
+    @tag :cloud
     @tag skip: !@openai_available
 
     test "sends a prompt and receives a response" do

@@ -25,10 +25,13 @@ clean: ## Remove build artifacts
 
 ci: lint test ## Run lint + test (for CI)
 
-integration: ## Run integration tests (requires API keys in .env)
-	mise exec -- mix test --include integration
+integration: ## Run integration tests (Ollama only)
+	mix test --include integration
+
+integration-cloud: ## Run all integration tests including cloud providers (requires API keys in .env)
+	mise exec -- mix test --include integration --include cloud
 
 version: ## Show current version
 	@mix run -e 'IO.puts(Mix.Project.config()[:version])'
 
-.PHONY: help setup test specs lint build clean ci integration version
+.PHONY: help setup test specs lint build clean ci integration integration-cloud version
