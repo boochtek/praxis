@@ -1,18 +1,5 @@
 defmodule Praxis do
   @moduledoc """
-  Documentation for `Praxis`.
+  A self-organizing team of AI agents that collaborates to build software.
   """
-
-  @doc """
-  Hello world.
-
-  ## Examples
-
-      iex> Praxis.hello()
-      :world
-
-  """
-  def hello do
-    :world
-  end
 end

@@ -1,8 +1,7 @@
 defmodule PraxisTest do
   use ExUnit.Case
-  doctest Praxis
 
-  test "greets the world" do
-    assert Praxis.hello() == :world
+  test "Praxis module exists" do
+    assert Code.ensure_loaded?(Praxis)
   end
 end
