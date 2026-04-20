@@ -1,15 +1,21 @@
 .DEFAULT_GOAL := help
 
 help: ## Show this help
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-15s\033[0m %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
 setup: ## Install dependencies and set up dev environment
 	mise install
 	mix deps.get
 	mix compile
 
-test: ## Run tests
+test: ## Run unit + integration tests (Ollama only)
+	mix test --include integration
+
+test-unit: ## Run unit tests only
 	mix test
+
+test-integration: ## Run all integration tests including cloud providers (requires API keys in .env)
+	mise exec -- mix test --include integration --include cloud
 
 specs: test ## Run tests (alias)
 
@@ -25,13 +31,7 @@ clean: ## Remove build artifacts
 
 ci: lint test ## Run lint + test (for CI)
 
-integration: ## Run integration tests (Ollama only)
-	mix test --include integration
-
-integration-cloud: ## Run all integration tests including cloud providers (requires API keys in .env)
-	mise exec -- mix test --include integration --include cloud
-
 version: ## Show current version
 	@mix run -e 'IO.puts(Mix.Project.config()[:version])'
 
-.PHONY: help setup test specs lint build clean ci integration integration-cloud version
+.PHONY: help setup test test-unit test-integration specs lint build clean ci version
