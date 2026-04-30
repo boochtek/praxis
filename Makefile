@@ -15,7 +15,7 @@ test-unit: ## Run unit tests only
 	mix test
 
 test-integration: ## Run all integration tests including cloud providers (requires API keys in .env)
-	mise exec -- mix test --include integration --include cloud
+	mix test --include integration --include cloud
 
 specs: test ## Run tests (alias)
 
